@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>四技二專商業與管理群專業科目(二)經濟學 小助理｜98～115 學年度歷屆題庫</title>
+  <meta name="description" content="四技二專商業與管理群專業科目(二)經濟學線上練習平台，收錄 98～115 學年度歷屆經濟學試題，免登入即可依 13 單元進行牛刀小試隨機測驗、即時批改錯題解答與查閱歷史紀錄。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Navigation -->
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <button type="button" class="brand" id="btn-brand-home" aria-label="回到統測經濟學小助理首頁">
+          <span class="brand-icon" aria-hidden="true">經濟</span>
+          <span class="brand-text">
+            <strong>統測經濟學小助理</strong>
+            <small>商管群專業科目(二) 98～115 歷屆題庫</small>
+          </span>
+        </button>
+
+        <nav class="topnav" aria-label="主要導覽">
+          <button type="button" class="nav-btn active" data-nav="home" id="nav-home">首頁</button>
+          <button type="button" class="nav-btn" data-nav="units" id="nav-quiz">牛刀小試</button>
+          <button type="button" class="nav-btn" data-nav="history" id="nav-history">
+            歷史紀錄
+            <span class="nav-badge" id="nav-history-count">0</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- Main Content -->
+    <main class="container main-content">
+      <!-- ==================== VIEW 1: HOME ==================== -->
+      <section id="view-home" class="view active" aria-labelledby="home-title">
+        <div class="hero-card">
+          <div class="hero-badge">免登入・完全免費・13 單元分類・本機自動紀錄</div>
+          <h1 id="home-title">四技二專商業與管理群專業科目(二)經濟學 小助理</h1>
+          <p class="hero-subtitle">
+            完整收錄 <strong>98～115 學年度（共 18 年）四技二專統一入學測驗商管群經濟學歷屆試題</strong>，並依核心考點劃分為 12 大單元與全部範圍模擬測驗。每題皆標示出自學年度與題號，免註冊登入即可立即練習、自動計分並彙整錯題解答。
+          </p>
+          <div class="hero-meta">
+            <div class="meta-chip">
+              <span class="meta-label">歷屆題庫總數</span>
+              <strong id="home-total-questions">523 題</strong>
+            </div>
+            <div class="meta-chip">
+              <span class="meta-label">收錄年度</span>
+              <strong>98～115 學年度（18 年）</strong>
+            </div>
+            <div class="meta-chip">
+              <span class="meta-label">單元測驗模式</span>
+              <strong>12 分章單元（5 題×20 分）＋全部範圍（12 題）</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card feature-quiz">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 11l3 3L22 4" />
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+              </svg>
+            </div>
+            <h2>牛刀小試（13 單元）</h2>
+            <p>
+              可任選 <strong>1～12 單一單元</strong>（每次隨機 5 題、每題 20 分、總分 100 分），或挑戰 <strong>第 13 單元全部範圍</strong>（前 12 單元各抽 1 題共 12 題，前 8 題每題 8 分、後 4 題每題 9 分，總分 100 分）。
+            </p>
+            <ul class="feature-list">
+              <li>每題題尾皆標示「出自 XXX 學年度第 X 題」</li>
+              <li>完整保留原題圖形與統計表格，支援跨裝置閱讀</li>
+              <li>交卷即時告知分數、全部答案與錯題專區</li>
+            </ul>
+            <button type="button" class="btn btn-primary btn-lg btn-block" id="btn-start-quiz-home">
+              選擇單元・開始牛刀小試
+            </button>
+          </article>
+
+          <article class="feature-card feature-history">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </div>
+            <h2>歷史紀錄</h2>
+            <p>
+              每一次牛刀小試送出後，系統自動將測驗單元、得分、作答時間、所有題目與錯題解答存入本瀏覽器紀錄，隨時回來複習弱點單元與錯題。
+            </p>
+            <div class="home-history-summary" id="home-history-summary"></div>
+            <button type="button" class="btn btn-secondary btn-lg btn-block" id="btn-open-history-home">
+              查看歷史紀錄
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: UNIT SELECTOR (13 UNITS) ==================== -->
+      <section id="view-units" class="view" aria-labelledby="units-title">
+        <div class="page-header">
+          <div>
+            <h1 id="units-title">牛刀小試｜請選擇測驗單元（共 13 單元）</h1>
+            <p class="page-subtitle">
+              單元 1～12 每次隨機出 <strong>5 題（每題 20 分，滿分 100 分）</strong>；單元 13「全部範圍」從前 12 單元各出 1 題共 <strong>12 題（前 8 題每題 8 分、後 4 題每題 9 分，滿分 100 分）</strong>。
+            </p>
+          </div>
+          <div class="page-header-actions">
+            <button type="button" class="btn btn-outline" id="btn-units-back-home">返回首頁</button>
+          </div>
+        </div>
+
+        <!-- Featured Unit 13: All Scope -->
+        <div id="unit-all-banner-wrap"></div>
+
+        <!-- Units 1 to 12 Grid -->
+        <div class="units-grid-header">
+          <h2>分章單元測驗（單元 1 ～ 單元 12）</h2>
+          <span class="units-grid-hint">點選任意單元即可立即開始 5 題隨機測驗</span>
+        </div>
+        <div id="unit-cards-grid" class="unit-cards-grid"></div>
+      </section>
+
+      <!-- ==================== VIEW 3: QUIZ ==================== -->
+      <section id="view-quiz" class="view" aria-labelledby="quiz-title">
+        <div class="quiz-sticky-bar">
+          <div class="quiz-sticky-top">
+            <div>
+              <h1 id="quiz-title" class="quiz-heading">牛刀小試</h1>
+              <p class="quiz-subheading" id="quiz-subheading">共 5 題單選題・每題 20 分・總分 100 分</p>
+            </div>
+            <div class="quiz-status-right">
+              <div class="timer-pill" aria-label="作答時間">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+                <span id="quiz-timer">00:00</span>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-quit-quiz">離開</button>
+            </div>
+          </div>
+
+          <div class="progress-row">
+            <span class="progress-text" id="quiz-progress-text">已作答 0 / 5 題</span>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="quiz-progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="question-pills" id="quiz-question-pills" aria-label="快速跳題"></div>
+        </div>
+
+        <form id="quiz-form" class="quiz-list" novalidate></form>
+
+        <div class="quiz-submit-panel">
+          <div class="submit-hint" id="quiz-submit-hint">請完成所有題目後送出測驗</div>
+          <div class="submit-actions">
+            <button type="button" class="btn btn-primary btn-lg" id="btn-submit-quiz">
+              送出測驗並查看成績
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 4: RESULT ==================== -->
+      <section id="view-result" class="view" aria-labelledby="result-title">
+        <div class="score-banner" id="result-score-banner"></div>
+
+        <section class="result-section" aria-labelledby="wrong-section-title">
+          <div class="section-header">
+            <h2 id="wrong-section-title">寫錯的題目與正確解答</h2>
+            <span class="section-count" id="result-wrong-badge">0 題</span>
+          </div>
+          <div id="result-wrong-list" class="review-list"></div>
+        </section>
+
+        <section class="result-section" aria-labelledby="all-answers-title">
+          <div class="section-header">
+            <h2 id="all-answers-title">本次測驗全部題目與解答</h2>
+            <div class="filter-tabs" role="tablist" aria-label="篩選題目">
+              <button type="button" class="filter-tab active" data-filter="all" id="filter-all">全部題目</button>
+              <button type="button" class="filter-tab" data-filter="wrong" id="filter-wrong">只看答錯</button>
+              <button type="button" class="filter-tab" data-filter="correct" id="filter-correct">只看答對</button>
+            </div>
+          </div>
+          <div id="result-all-list" class="review-list"></div>
+        </section>
+
+        <div class="result-footer-actions">
+          <button type="button" class="btn btn-primary btn-lg" id="btn-retry-quiz">重新測試</button>
+          <button type="button" class="btn btn-secondary btn-lg" id="btn-switch-unit">選擇其他單元</button>
+          <button type="button" class="btn btn-outline btn-lg" id="btn-leave-result">離開</button>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 5: HISTORY LIST ==================== -->
+      <section id="view-history" class="view" aria-labelledby="history-title">
+        <div class="page-header">
+          <div>
+            <h1 id="history-title">歷史紀錄</h1>
+            <p class="page-subtitle">每次牛刀小試的測驗單元、分數與作答明細皆自動儲存在本瀏覽器中，無須登入即可隨時複習。</p>
+          </div>
+          <div class="page-header-actions">
+            <button type="button" class="btn btn-primary" id="btn-history-new-quiz">開始牛刀小試</button>
+            <button type="button" class="btn btn-danger-outline" id="btn-clear-history" hidden>清除全部紀錄</button>
+          </div>
+        </div>
+
+        <div class="stats-grid" id="history-stats-grid" hidden></div>
+        <div id="history-list" class="history-list"></div>
+      </section>
+
+      <!-- ==================== VIEW 6: HISTORY DETAIL ==================== -->
+      <section id="view-history-detail" class="view" aria-labelledby="history-detail-title">
+        <div class="detail-topbar">
+          <button type="button" class="btn btn-ghost" id="btn-back-to-history">← 返回歷史紀錄</button>
+          <span class="detail-meta-text" id="history-detail-meta"></span>
+        </div>
+
+        <div class="score-banner" id="history-detail-banner"></div>
+
+        <section class="result-section" aria-labelledby="history-wrong-title">
+          <div class="section-header">
+            <h2 id="history-wrong-title">該次寫錯的題目與正確解答</h2>
+            <span class="section-count" id="history-detail-wrong-badge">0 題</span>
+          </div>
+          <div id="history-detail-wrong-list" class="review-list"></div>
+        </section>
+
+        <section class="result-section" aria-labelledby="history-all-title">
+          <div class="section-header">
+            <h2 id="history-all-title">該次全部題目作答與解答</h2>
+          </div>
+          <div id="history-detail-all-list" class="review-list"></div>
+        </section>
+
+        <div class="result-footer-actions">
+          <button type="button" class="btn btn-primary btn-lg" id="btn-detail-retry">重新測試該單元</button>
+          <button type="button" class="btn btn-outline btn-lg" id="btn-detail-back">返回歷史紀錄</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span>四技二專商業與管理群專業科目(二)經濟學 小助理</span>
+        <span>收錄 98～115 學年度歷屆試題・僅供教學與自我複習使用・無須帳號登入</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Custom Modal Dialog -->
+  <div id="modal-backdrop" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h3 id="modal-title" class="modal-title"></h3>
+      <p id="modal-body" class="modal-body"></p>
+      <div class="modal-actions" id="modal-actions"></div>
+    </div>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
